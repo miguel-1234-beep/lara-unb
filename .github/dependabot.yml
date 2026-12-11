@@ -1,0 +1,22 @@
+# Abre um pull request por mês quando sai versão nova das ações do GitHub ou das bibliotecas do requirements.txt.
+# Conferir se a verificação passou e juntar. Se o projeto precisa de uma versão fixa, anotar o motivo no README.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      acoes:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      bibliotecas:
+        patterns: ["*"]
+    commit-message:
+      prefix: "build"
